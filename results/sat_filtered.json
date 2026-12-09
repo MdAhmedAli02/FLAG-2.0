@@ -1,5 +1,473 @@
 [
     {
+        "nl": "If VALID is LOW, then VALID is HIGH in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 (VALID == 1'b1)",
+        "ltl": "(G (Implies (== VALID 0) (X (== VALID 1))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID is LOW, then READY is LOW in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 (READY == 1'b0)",
+        "ltl": "(G (Implies (== VALID 0) (X (== READY 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is LOW, then VALID is HIGH in the next cycle.",
+        "sva": "(READY == 1'b0) |-> ##1 (VALID == 1'b1)",
+        "ltl": "(G (Implies (== READY 0) (X (== VALID 1))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is HIGH, then VALID is LOW in the next cycle.",
+        "sva": "(READY == 1'b1) |-> ##1 (VALID == 1'b0)",
+        "ltl": "(G (Implies (== READY 1) (X (== VALID 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is HIGH, then READY is LOW in the next cycle.",
+        "sva": "(READY == 1'b1) |-> ##1 (READY == 1'b0)",
+        "ltl": "(G (Implies (== READY 1) (X (== READY 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID is LOW, then READY is LOW or VALID is LOW in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 ((READY == 1'b0) || (VALID == 1'b0))",
+        "ltl": "(G (Implies (== VALID 0) (X (Or (== READY 0) (== VALID 0)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID is LOW, then READY is LOW or VALID is HIGH in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 ((READY == 1'b0) || (VALID == 1'b1))",
+        "ltl": "(G (Implies (== VALID 0) (X (Or (== READY 0) (== VALID 1)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID is LOW, then READY is HIGH or VALID is HIGH in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 ((READY == 1'b1) || (VALID == 1'b1))",
+        "ltl": "(G (Implies (== VALID 0) (X (Or (== READY 1) (== VALID 1)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
         "nl": "If VALID is HIGH, then READY is LOW or VALID is HIGH in the next cycle.",
         "sva": "(VALID == 1'b1) |-> ##1 ((READY == 1'b0) || (VALID == 1'b1))",
         "ltl": "(G (Implies (== VALID 1) (X (Or (== READY 0) (== VALID 1)))))",
@@ -213,6 +681,219 @@
         }
     },
     {
+        "nl": "If READY is LOW, then READY is HIGH or VALID is HIGH in the next cycle.",
+        "sva": "(READY == 1'b0) |-> ##1 ((READY == 1'b1) || (VALID == 1'b1))",
+        "ltl": "(G (Implies (== READY 0) (X (Or (== READY 1) (== VALID 1)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is HIGH, then READY is LOW or VALID is LOW in the next cycle.",
+        "sva": "(READY == 1'b1) |-> ##1 ((READY == 1'b0) || (VALID == 1'b0))",
+        "ltl": "(G (Implies (== READY 1) (X (Or (== READY 0) (== VALID 0)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is HIGH, then READY is LOW or VALID is HIGH in the next cycle.",
+        "sva": "(READY == 1'b1) |-> ##1 ((READY == 1'b0) || (VALID == 1'b1))",
+        "ltl": "(G (Implies (== READY 1) (X (Or (== READY 0) (== VALID 1)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
         "nl": "If READY is HIGH, then READY is HIGH or VALID is LOW in the next cycle.",
         "sva": "(READY == 1'b1) |-> ##1 ((READY == 1'b1) || (VALID == 1'b0))",
         "ltl": "(G (Implies (== READY 1) (X (Or (== READY 1) (== VALID 0)))))",
@@ -273,6 +954,195 @@
                                                     "value": "0"
                                                 }
                                             ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID is LOW, then READY remains stable in the next cycle.",
+        "sva": "(VALID == 1'b0) |-> ##1 $stable(READY)",
+        "ltl": "(G (Implies (== VALID 0) (X ($stable READY))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "$stable",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is LOW and VALID is LOW, then VALID is HIGH in the next cycle.",
+        "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 (VALID == 1'b1)",
+        "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X (== VALID 1))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "operator",
+                            "operator": "And",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "1"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is LOW and VALID is LOW, then READY is LOW in the next cycle.",
+        "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 (READY == 1'b0)",
+        "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X (== READY 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "operator",
+                            "operator": "And",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
                                         }
                                     ]
                                 }
@@ -568,6 +1438,97 @@
         }
     },
     {
+        "nl": "If READY is LOW and VALID is LOW, then READY is LOW or VALID is LOW in the next cycle.",
+        "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 ((READY == 1'b0) || (VALID == 1'b0))",
+        "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X (Or (== READY 0) (== VALID 0)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "operator",
+                            "operator": "And",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "0"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
         "nl": "If READY is LOW and VALID is LOW, then READY is LOW or VALID is HIGH in the next cycle.",
         "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 ((READY == 1'b0) || (VALID == 1'b1))",
         "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X (Or (== READY 0) (== VALID 1)))))",
@@ -632,6 +1593,97 @@
                                                 {
                                                     "type": "level",
                                                     "value": "0"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "VALID"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is LOW and VALID is LOW, then READY is HIGH or VALID is HIGH in the next cycle.",
+        "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 ((READY == 1'b1) || (VALID == 1'b1))",
+        "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X (Or (== READY 1) (== VALID 1)))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "operator",
+                            "operator": "And",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "operator",
+                                    "operator": "Or",
+                                    "operands": [
+                                        {
+                                            "type": "basic",
+                                            "operator": "==",
+                                            "operands": [
+                                                {
+                                                    "type": "signal",
+                                                    "value": "READY"
+                                                },
+                                                {
+                                                    "type": "level",
+                                                    "value": "1"
                                                 }
                                             ]
                                         },
@@ -1205,6 +2257,73 @@
         }
     },
     {
+        "nl": "If READY is LOW and VALID is LOW, then READY remains stable in the next cycle.",
+        "sva": "((READY == 1'b0) && (VALID == 1'b0)) |-> ##1 $stable(READY)",
+        "ltl": "(G (Implies (And (== READY 0) (== VALID 0)) (X ($stable READY))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "operator",
+                            "operator": "And",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "X",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "$stable",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
         "nl": "If READY is LOW and VALID is HIGH, then VALID remains stable in the next cycle.",
         "sva": "((READY == 1'b0) && (VALID == 1'b1)) |-> ##1 $stable(VALID)",
         "ltl": "(G (Implies (And (== READY 0) (== VALID 1)) (X ($stable VALID))))",
@@ -1339,6 +2458,47 @@
         }
     },
     {
+        "nl": "If VALID changes from LOW to HIGH, then READY is LOW.",
+        "sva": "$rose(VALID) |-> (READY == 1'b0)",
+        "ltl": "(G (Implies ($rose VALID) (== READY 0)))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
         "nl": "If READY changes from LOW to HIGH, then VALID is HIGH.",
         "sva": "$rose(READY) |-> (VALID == 1'b1)",
         "ltl": "(G (Implies ($rose READY) (== VALID 1)))",
@@ -1371,6 +2531,67 @@
                                 {
                                     "type": "level",
                                     "value": "1"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID changes from LOW to HIGH, then READY is LOW or VALID is LOW.",
+        "sva": "$rose(VALID) |-> ((READY == 1'b0) || (VALID == 1'b0))",
+        "ltl": "(G (Implies ($rose VALID) (Or (== READY 0) (== VALID 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "Or",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "VALID"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
                                 }
                             ]
                         }
@@ -1645,9 +2866,9 @@
         }
     },
     {
-        "nl": "If READY is HIGH and VALID is LOW, then READY is HIGH in the next cycle.",
-        "sva": "((READY == 1'b1) && (VALID == 1'b0)) |-> ##1 (READY == 1'b1)",
-        "ltl": "(G (Implies (And (== READY 1) (== VALID 0)) (X (== READY 1))))",
+        "nl": "If VALID is LOW, then READY is LOW.",
+        "sva": "(VALID == 1'b0) |-> (READY == 1'b0)",
+        "ltl": "(G (Implies (== VALID 0) (== READY 0)))",
         "ast": {
             "type": "operator",
             "operator": "G",
@@ -1657,23 +2878,109 @@
                     "operator": "Implies",
                     "operands": [
                         {
-                            "type": "operator",
-                            "operator": "And",
+                            "type": "basic",
+                            "operator": "==",
                             "operands": [
                                 {
-                                    "type": "basic",
-                                    "operator": "==",
-                                    "operands": [
-                                        {
-                                            "type": "signal",
-                                            "value": "READY"
-                                        },
-                                        {
-                                            "type": "level",
-                                            "value": "1"
-                                        }
-                                    ]
+                                    "type": "signal",
+                                    "value": "VALID"
                                 },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "0"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY is HIGH, then VALID is HIGH.",
+        "sva": "(READY == 1'b1) |-> (VALID == 1'b1)",
+        "ltl": "(G (Implies (== READY 1) (== VALID 1)))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "operator": "==",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                },
+                                {
+                                    "type": "level",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID changes from LOW to HIGH, then VALID is LOW eventually.",
+        "sva": "$rose(VALID) |-> ##[0:$] (VALID == 1'b0)",
+        "ltl": "(G (Implies ($rose VALID) (F (== VALID 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
+                            "operands": [
                                 {
                                     "type": "basic",
                                     "operator": "==",
@@ -1689,10 +2996,84 @@
                                     ]
                                 }
                             ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID changes from LOW to HIGH, then READY is LOW eventually.",
+        "sva": "$rose(VALID) |-> ##[0:$] (READY == 1'b0)",
+        "ltl": "(G (Implies ($rose VALID) (F (== READY 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
                         },
                         {
                             "type": "operator",
-                            "operator": "X",
+                            "operator": "F",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID changes from LOW to HIGH, then READY is HIGH eventually.",
+        "sva": "$rose(VALID) |-> ##[0:$] (READY == 1'b1)",
+        "ltl": "(G (Implies ($rose VALID) (F (== READY 1))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
                             "operands": [
                                 {
                                     "type": "basic",
@@ -1716,9 +3097,9 @@
         }
     },
     {
-        "nl": "If READY is HIGH and VALID is LOW, then READY is HIGH or VALID is LOW in the next cycle.",
-        "sva": "((READY == 1'b1) && (VALID == 1'b0)) |-> ##1 ((READY == 1'b1) || (VALID == 1'b0))",
-        "ltl": "(G (Implies (And (== READY 1) (== VALID 0)) (X (Or (== READY 1) (== VALID 0)))))",
+        "nl": "If READY changes from LOW to HIGH, then VALID is LOW eventually.",
+        "sva": "$rose(READY) |-> ##[0:$] (VALID == 1'b0)",
+        "ltl": "(G (Implies ($rose READY) (F (== VALID 0))))",
         "ast": {
             "type": "operator",
             "operator": "G",
@@ -1728,23 +3109,19 @@
                     "operator": "Implies",
                     "operands": [
                         {
-                            "type": "operator",
-                            "operator": "And",
+                            "type": "basic",
+                            "operator": "$rose",
                             "operands": [
                                 {
-                                    "type": "basic",
-                                    "operator": "==",
-                                    "operands": [
-                                        {
-                                            "type": "signal",
-                                            "value": "READY"
-                                        },
-                                        {
-                                            "type": "level",
-                                            "value": "1"
-                                        }
-                                    ]
-                                },
+                                    "type": "signal",
+                                    "value": "READY"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
+                            "operands": [
                                 {
                                     "type": "basic",
                                     "operator": "==",
@@ -1756,46 +3133,6 @@
                                         {
                                             "type": "level",
                                             "value": "0"
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "type": "operator",
-                            "operator": "X",
-                            "operands": [
-                                {
-                                    "type": "operator",
-                                    "operator": "Or",
-                                    "operands": [
-                                        {
-                                            "type": "basic",
-                                            "operator": "==",
-                                            "operands": [
-                                                {
-                                                    "type": "signal",
-                                                    "value": "READY"
-                                                },
-                                                {
-                                                    "type": "level",
-                                                    "value": "1"
-                                                }
-                                            ]
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "operator": "==",
-                                            "operands": [
-                                                {
-                                                    "type": "signal",
-                                                    "value": "VALID"
-                                                },
-                                                {
-                                                    "type": "level",
-                                                    "value": "0"
-                                                }
-                                            ]
                                         }
                                     ]
                                 }
@@ -1807,9 +3144,9 @@
         }
     },
     {
-        "nl": "If READY is HIGH and VALID is LOW, then READY is HIGH or VALID is HIGH in the next cycle.",
-        "sva": "((READY == 1'b1) && (VALID == 1'b0)) |-> ##1 ((READY == 1'b1) || (VALID == 1'b1))",
-        "ltl": "(G (Implies (And (== READY 1) (== VALID 0)) (X (Or (== READY 1) (== VALID 1)))))",
+        "nl": "If READY changes from LOW to HIGH, then VALID is HIGH eventually.",
+        "sva": "$rose(READY) |-> ##[0:$] (VALID == 1'b1)",
+        "ltl": "(G (Implies ($rose READY) (F (== VALID 1))))",
         "ast": {
             "type": "operator",
             "operator": "G",
@@ -1819,23 +3156,19 @@
                     "operator": "Implies",
                     "operands": [
                         {
-                            "type": "operator",
-                            "operator": "And",
+                            "type": "basic",
+                            "operator": "$rose",
                             "operands": [
                                 {
-                                    "type": "basic",
-                                    "operator": "==",
-                                    "operands": [
-                                        {
-                                            "type": "signal",
-                                            "value": "READY"
-                                        },
-                                        {
-                                            "type": "level",
-                                            "value": "1"
-                                        }
-                                    ]
-                                },
+                                    "type": "signal",
+                                    "value": "READY"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
+                            "operands": [
                                 {
                                     "type": "basic",
                                     "operator": "==",
@@ -1846,47 +3179,7 @@
                                         },
                                         {
                                             "type": "level",
-                                            "value": "0"
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "type": "operator",
-                            "operator": "X",
-                            "operands": [
-                                {
-                                    "type": "operator",
-                                    "operator": "Or",
-                                    "operands": [
-                                        {
-                                            "type": "basic",
-                                            "operator": "==",
-                                            "operands": [
-                                                {
-                                                    "type": "signal",
-                                                    "value": "READY"
-                                                },
-                                                {
-                                                    "type": "level",
-                                                    "value": "1"
-                                                }
-                                            ]
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "operator": "==",
-                                            "operands": [
-                                                {
-                                                    "type": "signal",
-                                                    "value": "VALID"
-                                                },
-                                                {
-                                                    "type": "level",
-                                                    "value": "1"
-                                                }
-                                            ]
+                                            "value": "1"
                                         }
                                     ]
                                 }
@@ -1898,9 +3191,9 @@
         }
     },
     {
-        "nl": "If READY is HIGH and VALID is LOW, then READY remains stable in the next cycle.",
-        "sva": "((READY == 1'b1) && (VALID == 1'b0)) |-> ##1 $stable(READY)",
-        "ltl": "(G (Implies (And (== READY 1) (== VALID 0)) (X ($stable READY))))",
+        "nl": "If READY changes from LOW to HIGH, then READY is LOW eventually.",
+        "sva": "$rose(READY) |-> ##[0:$] (READY == 1'b0)",
+        "ltl": "(G (Implies ($rose READY) (F (== READY 0))))",
         "ast": {
             "type": "operator",
             "operator": "G",
@@ -1910,8 +3203,18 @@
                     "operator": "Implies",
                     "operands": [
                         {
+                            "type": "basic",
+                            "operator": "$rose",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                }
+                            ]
+                        },
+                        {
                             "type": "operator",
-                            "operator": "And",
+                            "operator": "F",
                             "operands": [
                                 {
                                     "type": "basic",
@@ -1923,10 +3226,90 @@
                                         },
                                         {
                                             "type": "level",
-                                            "value": "1"
+                                            "value": "0"
                                         }
                                     ]
-                                },
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If VALID changes from HIGH to LOW, then READY is LOW eventually.",
+        "sva": "$fell(VALID) |-> ##[0:$] (READY == 1'b0)",
+        "ltl": "(G (Implies ($fell VALID) (F (== READY 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$fell",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "VALID"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
+                            "operands": [
+                                {
+                                    "type": "basic",
+                                    "operator": "==",
+                                    "operands": [
+                                        {
+                                            "type": "signal",
+                                            "value": "READY"
+                                        },
+                                        {
+                                            "type": "level",
+                                            "value": "0"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "nl": "If READY changes from HIGH to LOW, then VALID is LOW eventually.",
+        "sva": "$fell(READY) |-> ##[0:$] (VALID == 1'b0)",
+        "ltl": "(G (Implies ($fell READY) (F (== VALID 0))))",
+        "ast": {
+            "type": "operator",
+            "operator": "G",
+            "operands": [
+                {
+                    "type": "operator",
+                    "operator": "Implies",
+                    "operands": [
+                        {
+                            "type": "basic",
+                            "operator": "$fell",
+                            "operands": [
+                                {
+                                    "type": "signal",
+                                    "value": "READY"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "operator",
+                            "operator": "F",
+                            "operands": [
                                 {
                                     "type": "basic",
                                     "operator": "==",
@@ -1938,22 +3321,6 @@
                                         {
                                             "type": "level",
                                             "value": "0"
-                                        }
-                                    ]
-                                }
-                            ]
-                        },
-                        {
-                            "type": "operator",
-                            "operator": "X",
-                            "operands": [
-                                {
-                                    "type": "basic",
-                                    "operator": "$stable",
-                                    "operands": [
-                                        {
-                                            "type": "signal",
-                                            "value": "READY"
                                         }
                                     ]
                                 }
