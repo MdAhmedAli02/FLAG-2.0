@@ -17,7 +17,7 @@
 // ============================================================================
 
 const CONFIG = {
-  API_BASE: localStorage.getItem('FLAG_API_BASE') || 'http://127.0.0.1:8000',
+  API_BASE: localStorage.getItem('FLAG_API_BASE') || 'https://flag-2-backend.onrender.com',
   POLL_INTERVAL: 1500,
   CYCLE_WIDTH_BASE: 76,
   ROW_HEIGHT: 52,
